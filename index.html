@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Finder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <span class="logo-icon">&#x2668;</span>
+            <h2>Recipe <span>Finder</span></h2>
+        </div>
+
+        <nav>
+            <ul>
+                <li class="active"><a href="#homePage" class="nav-link">Home</a></li>
+                <li><a href="#favoritesPage" class="nav-link">Favorites</a></li>
+                <li><a href="#randomPage" class="nav-link">Random Recipe</a></li>
+            </ul>
+        </nav>
+
+        <div class="theme-toggle">
+            <button id="lightMode" class="active">&#x2600;&#xFE0F;</button>
+            <button id="darkMode">&#x1F319;</button>
+        </div>
+    </header>
+
+    <main>
+        <section id="homePage">
+            <section class="hero" id="home">
+                <div class="hero-left">
+                    <div class="hero-content">
+                        <span class="hero-tag">YOUR DAILY FOOD INSPIRATION</span>
+                        <h1>Discover recipes.<br><span>Love every bite.</span></h1>
+                        <p>Explore delicious recipes from around the world. Find something wonderful to cook today.</p>
+                    </div>
+
+                    <div class="search-container">
+                        <div class="search-input">
+                            <span>⌕</span>
+                            <input type="search" id="searchInput" placeholder="What would you like to cook?">
+                        </div>
+
+                        <div class="search-options">
+                            <select id="searchType">
+                                <option value="dish">Dish</option>
+                                <option value="ingredient">Ingredient</option>
+                            </select>
+
+                            <button id="searchBtn">Search Recipes <span>→</span></button>
+                        </div>
+                    </div>
+
+                    <div id="error"></div>
+
+                    <div class="search-suggestions">
+                        <span>Popular:</span>
+                        <button data-search="chicken">Chicken</button>
+                        <button data-search="pasta">Pasta</button>
+                        <button data-search="paneer">Paneer</button>
+                        <button data-search="salad">Salad</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="filters">
+                <div class="filter-title">
+                    <span>Filter by:</span>
+                </div>
+
+                <select id="category">
+                    <option value="">All Categories</option>
+                </select>
+
+                <select id="area">
+                    <option value="">All Cuisines</option>
+                    <option value="Italian">Italian</option>
+                    <option value="Canadian">Canadian</option>
+                    <option value="British">British</option>
+                    <option value="Greek">Greek</option>
+                    <option value="Japanese">Japanese</option>
+                    <option value="Mexican">Mexican</option>
+                    <option value="Thai">Thai</option>
+                    <option value="Vietnamese">Vietnamese</option>
+                    <option value="Turkish">Turkish</option>
+                </select>
+
+                <div class="line"></div>
+
+                <div class="food-types">
+                    <button class="food-btn active" data-area="">All</button>
+                    <button class="food-btn" data-area="Italian">Italian</button>
+                    <button class="food-btn" data-area="Canadian">Canadian</button>
+                    <button class="food-btn" data-area="Seafood">Seafood</button>
+                    <button class="food-btn" data-area="British">British</button>
+                    <button class="food-btn" data-area="Mexican">Mexican</button>
+                </div>
+            </section>
+
+            <section class="recipes" id="recipes">
+                <button id="backToHome">← Back to Home</button>
+
+                <div class="recipe-heading">
+                    <div>
+                        <h2 id="resultTitle">Popular Recipes</h2>
+                        <p id="resultDescription">Explore delicious meals for your next cooking adventure.</p>
+                    </div>
+                    <a href="#" id="viewAllBtn">View All →</a>
+                </div>
+
+                <div id="loading">
+                    <div class="loader"></div>
+                    <p>Finding delicious recipes...</p>
+                </div>
+
+                <div class="recipe-list" id="recipeList"></div>
+            </section>
+        </section>
+
+        <section id="favoritesPage">
+            <section class="recipes">
+                <div class="recipe-heading">
+                    <div>
+                        <h2>Your Favorites</h2>
+                        <p>Your collection of favorite recipes.</p>
+                    </div>
+                </div>
+
+                <div class="recipe-list" id="favoriteList"></div>
+            </section>
+        </section>
+
+        <section id="randomPage">
+            <section class="random-section">
+                <div class="recipe-heading">
+                    <div>
+                        <h2>Feeling Hungry?</h2>
+                        <p>Let us surprise you with something delicious!</p>
+                    </div>
+                    <button id="randomBtn">Surprise Me →</button>
+                </div>
+            </section>
+
+            <section id="randomRecipe"></section>
+        </section>
+    </main>
+
+</body>
+</html>
