@@ -4,6 +4,10 @@
 
 Built using HTML, CSS, JavaScript, and jQuery, the application integrates with TheMealDB API to retrieve recipe information dynamically.
 
+## Live Demo
+
+**Try the application here:** [Recipe Finder – Live Demo](https://shri-ram-n.github.io/Recipe-Finder/)
+
 ## Features
 
 ### 1. Recipe Search
